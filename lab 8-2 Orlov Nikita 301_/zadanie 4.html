@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Slideshow</title>
+<style>
+img {
+display: none;
+max-width: 100%;
+height: auto;
+}
+</style>
+</head>
+<body>
+<div>
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAoGUKbbZkmT7kojWN8T-AJeZbOwthFCvRoD76CCvjXr7vupDdyzDbxdD7hb9sTKBSeYk&usqp=CAU">
+<img src="https://kor.ill.in.ua/m/1260x900/1537912.jpg">
+<img src="https://avatarko.ru/img/kartinka/1/Crazy_Frog.jpg">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQixzW9eepIrX8NhluMxfb5G2lRmPdH6zqvJ0w__Xdp80N0mfz9RG1_6O3qLI6VcckywfU&usqp=CAU">
+</div>
+<button onclick="previousImage()">Previous</button>
+<button onclick="nextImage()">Next</button>
+<script>
+var currentImageIndex = 0;
+var images = document.getElementsByTagName("img");
+images[currentImageIndex].style.display = "block";
+function previousImage() {
+images[currentImageIndex].style.display = "none";
+currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
+images[currentImageIndex].style.display = "block";
+}
+function nextImage() {
+images[currentImageIndex].style.display = "none";
+currentImageIndex = (currentImageIndex + 1) % images.length;
+images[currentImageIndex].style.display = "block";
+}
+document.addEventListener("keydown", function(event) {
+if (event.key === "ArrowLeft") {
+previousImage();
+} else if (event.key === "ArrowRight") {
+nextImage();
+}
+})
+</script>
+</body>
+</html>

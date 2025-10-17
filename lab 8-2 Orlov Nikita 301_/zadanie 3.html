@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Simple Calculator</title>
+<style>
+form {
+margin-top: 50px;
+text-align: center;
+}
+input[type="submit"] {
+margin-top: 10px;
+font-size: 1.5em;
+}
+</style>
+</head>
+<body>
+<form onsubmit="return calculate()">
+<br>
+<label>Number 1:</label>
+<input type="text" name="num1" id="num1"><br>
+<label>Number 2:</label>
+<input type="text" name="num2" id="num2"><br>
+<label>Operation:</label>
+<select name="operation" id="operation">
+<option value="add">+</option>
+<option value="subtract">-</option>
+<option value="multiply">*</option>
+<option value="divide">/</option>
+</select><br>
+<input type="submit" value="Calculate">
+</form>
+<div id="result"></div>
+<script>
+function calculate() {
+var num1 = parseFloat(document.getElementById("num1").value);
+var num2 = parseFloat(document.getElementById("num2").value);
+var operation
+var operation = document.getElementById("operation").value;
+var result = "";
+if (isNaN(num1) || isNaN(num2)) {
+result = "Invalid input.";
+} else {
+switch (operation) {
+case "add":
+result = num1 + num2;
+break;
+case "subtract":
+result = num1 - num2;
+break;
+case "multiply":
+result = num1 * num2;
+break;
+case "divide":
+if (num2 == 0) {
+result = "Cannot divide by zero.";
+} else {
+result = num1 / num2;
+}
+break;
+default:
+result = "Invalid operation.";
+
+}
+}
+document.getElementById("result").innerHTML = "<div>" + result + "</div>";
+return false;
+}
+</script>
+</body>
+</html>

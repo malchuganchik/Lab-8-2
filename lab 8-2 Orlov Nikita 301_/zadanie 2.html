@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Form Validation</title>
+<style>
+form {
+margin-top: 50px;
+text-align: center;
+}
+input[type="submit"] {
+margin-top: 10px;
+font-size: 1.5em;
+}
+.error {
+color: red;
+font-weight: bold;
+}
+</style>
+</head>
+<body>
+<form onsubmit=" return validateForm()">
+<label>Name:</label>
+<input type="text" name="name" id="name"><br>
+<label>Age:</label>
+<input type="text" name="age" id="age"><br>
+<input type="submit" value="Submit">
+</form>
+<div id="error-message"></div>
+<script>
+function validateForm() {
+var name = document.getElementById("name").value;
+var age = document.getElementById("age").value;
+var errorMessage = "";
+if (name == "") {
+errorMessage += "Name is required.<br>";
+}
+if (isNaN(age) || age == "") {
+errorMessage += "Age must be a number.<br>";
+}
+if (errorMessage != "") {
+document.getElementById("error-message").innerHTML = "<div class='error'>" +
+
+errorMessage + "</div>";
+
+return false;
+}
+}
+</script>
+</body>
+</html>

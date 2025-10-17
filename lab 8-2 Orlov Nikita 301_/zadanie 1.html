@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Change background color</title>
+<style>
+body {
+background-color: white;
+text-align: center;
+margin-top: 50px;
+font-size: 2em;
+}
+</style>
+</head>
+<body>
+<button onclick="changeColor()">Change color</button>
+<script>
+function changeColor() {
+var colors = ["aqua", "pink", "white", "brown", "black", "orange"];
+var randomColor = colors[Math.floor(Math.random() * colors.length)];
+document.body.style.backgroundColor = randomColor;
+}
+</script>
+</body>
+</html>

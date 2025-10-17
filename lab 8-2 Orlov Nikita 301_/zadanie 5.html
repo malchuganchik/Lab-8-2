@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Animation Example</title>
+<style>
+#box {
+width: 50px;
+height: 50px;
+background-color: green;
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+}
+</style>
+<script>
+function animateBox() {
+var box = document.getElementById("box");
+var pos = 0;
+var size = 50;
+var color = "green";
+var id = setInterval(frame, 20);
+function frame() {
+if (pos == 500) {
+clearInterval(id);
+} else {
+pos += 5;
+size += 5;
+if (pos % 30 == 0) {
+color = (color == "green") ? "yellow" : "green";
+}
+box.style.top = pos + "px";
+box.style.left = pos + "px";
+box.style.width = size + "px";
+box.style.height = size + "px";
+box.style.backgroundColor = color;
+}
+}
+}
+</script>
+</head>
+<body>
+<button onclick="animateBox()">Animate Box</button>
+<div id="box"></div>
+</body>
+</html>
